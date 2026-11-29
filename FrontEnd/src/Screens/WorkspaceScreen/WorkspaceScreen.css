@@ -5,7 +5,12 @@ Reutiliza la paleta global del proyecto (globals.css).
 */
 
 .workspace-screen {
-  min-height: 100vh;
+  /* Altura fija de viewport: el header queda siempre visible y el scroll
+     ocurre dentro del layout, nunca en la pagina. 100dvh evita el alto
+     extra que agrega la barra del navegador en mobile. */
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   background: var(--background);
@@ -81,6 +86,12 @@ Reutiliza la paleta global del proyecto (globals.css).
 /* ===== Header ===== */
 
 .workspace-screen__header {
+  flex-shrink: 0;
+  /* Queda fijo arriba aunque el contenido scrollee */
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
   padding: 14px 24px;
   border-bottom: 1px solid var(--border);
   display: flex;
@@ -136,6 +147,11 @@ Reutiliza la paleta global del proyecto (globals.css).
   background: var(--primary-soft);
 }
 
+/* En desktop se muestra la etiqueta completa */
+.workspace-screen__edit-label--short {
+  display: none;
+}
+
 .workspace-screen__name {
   margin: 0;
   font-size: 20px;
@@ -162,6 +178,7 @@ Reutiliza la paleta global del proyecto (globals.css).
   display: grid;
   grid-template-columns: 280px 1fr;
   min-height: 0;
+  overflow: hidden;
 }
 
 .workspace-screen__sidebar {
@@ -179,6 +196,8 @@ Reutiliza la paleta global del proyecto (globals.css).
   align-items: center;
   justify-content: center;
   padding: 24px;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .workspace-screen__placeholder {
@@ -198,12 +217,51 @@ Reutiliza la paleta global del proyecto (globals.css).
 /* ===== Responsive: en pantallas angostas el sidebar va arriba ===== */
 
 @media (max-width: 768px) {
+  /*
+    En pantallas angostas el header pasa a dos filas para que ninguna accion
+    quede fuera de la pantalla: arriba "volver + nombre", abajo los botones.
+    Antes los tres botones desbordaban a lo ancho y "Cerrar sesion" quedaba
+    inaccesible sin scrollear de costado.
+  */
+  .workspace-screen__header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px 12px;
+    padding: 12px 16px;
+  }
+
+  .workspace-screen__header-actions {
+    flex-basis: 100%;
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .workspace-screen__edit {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 10px 14px;
+  }
+
+  .workspace-screen__edit-label {
+    display: none;
+  }
+
+  .workspace-screen__edit-label--short {
+    display: inline;
+  }
+
   .workspace-screen__layout {
     grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto;
+    /* En mobile scrollea el contenido completo debajo del header fijo */
+    overflow-y: auto;
   }
 
   .workspace-screen__sidebar {
+    max-height: none;
+    overflow-y: visible;
     border-right: none;
     border-bottom: 1px solid var(--border);
   }

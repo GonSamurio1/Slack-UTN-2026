@@ -28,6 +28,30 @@ Usa el rojo de estados del proyecto para diferenciarlo de las acciones comunes.
   cursor: not-allowed;
 }
 
+/* En desktop se muestra la etiqueta completa */
+.delete-workspace__label--short {
+  display: none;
+}
+
+/*
+  En mobile se achica a "Eliminar" para que las tres acciones del header
+  entren en una fila, y se agranda el area tactil.
+*/
+@media (max-width: 768px) {
+  .delete-workspace__button {
+    min-height: 40px;
+    padding: 10px 14px;
+  }
+
+  .delete-workspace__label {
+    display: none;
+  }
+
+  .delete-workspace__label--short {
+    display: inline;
+  }
+}
+
 /* El error se muestra como banner flotante debajo del boton para no
    desacomodar el header */
 .delete-workspace__error {

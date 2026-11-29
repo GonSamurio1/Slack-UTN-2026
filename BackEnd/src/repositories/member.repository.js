@@ -1,5 +1,8 @@
 import Member from "../models/member.model.js";
 
+// Cuantos miembros como maximo se devuelven para los avatares del Home
+const MAX_VISIBLE_MEMBERS = 5;
+
 class MemberRepository {
   async create(idUser, workspaceId, role) {
     return await Member.create({
@@ -36,21 +39,65 @@ class MemberRepository {
     );
   }
 
-  async getAllWorkspaceByUserId(user_id) {
-    // 1. Buscamos las membresías del usuario
-    const result = await Member
-      .find({ id_usuario: user_id /*, invitacion_aceptada: true*/ })
-      .select('rol fecha_creacion espacio_trabajo')
-      .populate('espacio_trabajo', 'name fecha_creacion');
+  /*
+  Devuelve los workspaces del usuario con el resumen de miembros que necesita
+  el Home: la membresia del usuario, los datos del workspace, el total de
+  miembros (member_count) y hasta 5 miembros (members) para los avatares.
 
-    // 2. Mapeamos las membresías
-    return result.map((membership) => {
+  Se resuelve con 2 consultas fijas, sin importar cuantos workspaces tenga:
+  antes el front pedia la lista de miembros de cada workspace por separado (N+1).
+  */
+  async getAllWorkspaceByUserId(user_id) {
+    // 1. Membresias del usuario, con el workspace populado
+    const memberships = await Member
+      .find({ id_usuario: user_id, invitacion_aceptada: true })
+      .select('rol fecha_creacion espacio_trabajo')
+      .populate('espacio_trabajo', 'name fecha_creacion')
+      .lean();
+
+    // Descartamos membresias huerfanas (workspace borrado)
+    const validMemberships = memberships.filter((membership) => membership.espacio_trabajo);
+    const workspaceIds = validMemberships.map((membership) => membership.espacio_trabajo._id);
+
+    // 2. Todos los miembros de esos workspaces en UNA sola consulta
+    const allMembers = workspaceIds.length > 0
+      ? await Member
+        .find({
+          espacio_trabajo: { $in: workspaceIds },
+          invitacion_aceptada: true
+        })
+        .select('espacio_trabajo id_usuario fecha_creacion')
+        .populate('id_usuario', 'nombre email')
+        .sort({ fecha_creacion: 1 })
+        .lean()
+      : [];
+
+    // Agrupamos en memoria para no volver a consultar la DB
+    const membersByWorkspace = new Map();
+    for (const member of allMembers) {
+      const key = String(member.espacio_trabajo);
+      if (!membersByWorkspace.has(key)) {
+        membersByWorkspace.set(key, []);
+      }
+      membersByWorkspace.get(key).push(member);
+    }
+
+    // 3. Armamos la respuesta final
+    return validMemberships.map((membership) => {
+      const workspace = membership.espacio_trabajo;
+      const members = membersByWorkspace.get(String(workspace._id)) ?? [];
+
       return {
         member_id: membership._id,
         member_rol: membership.rol,
-        workspace_id: membership.espacio_trabajo?._id,
-        workspace_nombre: membership.espacio_trabajo?.name,
-        workspace_fecha_creacion: membership.espacio_trabajo?.fecha_creacion
+        workspace_id: workspace._id,
+        workspace_nombre: workspace.name,
+        workspace_fecha_creacion: workspace.fecha_creacion,
+        member_count: members.length,
+        members: members.slice(0, MAX_VISIBLE_MEMBERS).map((member) => ({
+          _id: member._id,
+          id_usuario: member.id_usuario
+        }))
       };
     });
   }

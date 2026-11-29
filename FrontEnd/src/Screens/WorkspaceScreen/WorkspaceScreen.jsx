@@ -96,8 +96,11 @@ function WorkspaceScreenContent() {
             <Link
               className="workspace-screen__edit"
               to={'/workspace/' + workspace._id + '/edit'}
+              aria-label="Editar espacio"
             >
-              Editar espacio
+              {/* Etiqueta completa en desktop y corta en mobile (ver WorkspaceScreen.css) */}
+              <span className="workspace-screen__edit-label">Editar espacio</span>
+              <span className="workspace-screen__edit-label--short" aria-hidden="true">Editar</span>
             </Link>
           )}
           <DeleteWorkspace />

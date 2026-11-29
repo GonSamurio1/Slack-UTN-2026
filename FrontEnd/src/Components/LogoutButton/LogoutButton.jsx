@@ -20,8 +20,11 @@ export default function LogoutButton() {
       type="button"
       className="logout-button"
       onClick={handleLogout}
+      aria-label="Cerrar sesion"
     >
-      Cerrar sesion
+      {/* Etiqueta completa en desktop y corta en mobile (ver LogoutButton.css) */}
+      <span className="logout-button__label">Cerrar sesion</span>
+      <span className="logout-button__label--short" aria-hidden="true">Salir</span>
     </button>
   )
 }

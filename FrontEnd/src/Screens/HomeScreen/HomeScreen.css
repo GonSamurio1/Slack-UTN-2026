@@ -3,7 +3,11 @@
   "Espacios de trabajo" activa y la lista debajo, como la referencia.
 */
 .home-screen {
-  min-height: 100vh;
+  /* Shell de altura fija: la barra superior (con Cerrar sesion) queda siempre
+     visible y solo scrollea la lista de espacios. 100dvh evita el alto extra
+     que agrega la barra del navegador en mobile. */
+  height: 100dvh;
+  overflow: hidden;
   background: #F6F5F7;
   display: flex;
   justify-content: flex-start;
@@ -12,15 +16,28 @@
 .home-screen__panel {
   width: 100%;
   max-width: 360px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--surface);
   border-right: 1px solid var(--border);
   box-shadow: var(--shadow-card);
-  padding: 20px 16px;
+  padding: 0 16px 20px;
+}
+
+/* Unica zona scrolleable del Home: logo, titulo y lista de espacios */
+.home-screen__scroll {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
 }
 
 /* Pestaña superior con subrayado violeta */
 .home-screen__tabs {
+  flex-shrink: 0;
+  padding-top: 20px;
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
   margin-bottom: 16px;
   display: flex;

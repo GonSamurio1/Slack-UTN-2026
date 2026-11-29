@@ -18,12 +18,14 @@ function HomeScreen() {
           </button>
           <LogoutButton />
         </nav>
-        <Logo size={40} className="home-screen__logo" />
-        <h1 className="home-screen__title">Bienvenido a Slack!</h1>
-        <section className="home-screen__section">
-          <h2 className="home-screen__subtitle">Listo para comenzar</h2>
-          <WorkspaceList />
-        </section>
+        <div className="home-screen__scroll">
+          <Logo size={40} className="home-screen__logo" />
+          <h1 className="home-screen__title">Bienvenido a Slack!</h1>
+          <section className="home-screen__section">
+            <h2 className="home-screen__subtitle">Listo para comenzar</h2>
+            <WorkspaceList />
+          </section>
+        </div>
       </aside>
     </div>
   )

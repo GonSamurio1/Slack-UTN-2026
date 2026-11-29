@@ -53,6 +53,26 @@ Proyecto: clon simplificado de Slack (React + Vite / Express + MongoDB). Fecha: 
 - [ ] 3.2 Postman collection (base: import de `/api/docs.json`)
 - [ ] 3.3 `.env` de producción en Vercel (front apuntando a URL del back), prueba end-to-end
 
+## Registro técnico: header accesible en mobile (hecho)
+
+El profe marcó que en vista de celular el botón "Cerrar sesion" quedaba inaccesible por el scroll. La causa era doble: el header del workspace ponía `← Inicio` + nombre + `Editar espacio` + `Eliminar espacio` + `Cerrar sesion` en una sola fila sin `flex-wrap` (mínimo ~506px, desbordaba a lo ancho en un celular de 390px y el último botón quedaba fuera de pantalla), y además la página scrolleaba porque el shell medía `100vh`.
+
+- **Header del workspace:** `flex-wrap` en `≤768px` con las acciones en una segunda fila alineadas a la derecha; `min-width: 0` en el bloque de nombre; header `sticky` con fondo; `overflow: hidden` como red de seguridad.
+- **Shell de altura fija:** `WorkspaceScreen` y `HomeScreen` pasan a `height: 100dvh; overflow: hidden`, con el sidebar (desktop) o el layout (mobile) y la lista scrolleando por dentro. El header (y con él "Cerrar sesion") queda siempre visible. `ChannelScreen` pasa de `100vh` a `100dvh`.
+- **Home:** la barra de pestañas + logout quedó fuera de la zona scrolleable (`home-screen__scroll`); antes el botón desaparecía al bajar por la lista.
+- **Etiquetas en mobile:** "Editar espacio" → "Editar", "Eliminar espacio" → "Eliminar", "Cerrar sesion" → "Salir", con `aria-label` completo en los botones.
+- **Accesibilidad táctil:** los botones del header tienen `min-height: 40px` en mobile (antes ~28px).
+- Verificado: sin scroll horizontal en 360×640 ni 390×844, botón visible y clickeable, desktop sin cambios, `npm run build` OK.
+
+## Registro técnico: fix N+1 en el Home (hecho)
+
+El profe marcó que el Home pedía `GET /api/workspace` y después un `GET /api/workspace/:id/members` por cada workspace solo para el contador y los avatares. Se unificó en un solo fetch.
+
+- **Backend:** `memberRepository.getAllWorkspaceByUserId` ahora devuelve cada workspace con `member_count` (total) y `members` (hasta 5, para los avatares). Se resuelve con **2 `find` fijos** (cada uno con su `populate`), sin importar cuántos workspaces haya: membresías del usuario + todos los miembros de esos workspaces en un solo `find` con `$in`, agrupados en memoria. Filtra `invitacion_aceptada: true` y descarta membresías huérfanas.
+- **Frontend:** `hooks/useWorkspaceList.jsx` quedó con un único `getAllWorkspaces`; se eliminó el segundo `useEffect`, `Promise.allSettled` y el estado `workspaces_with_members`. `WorkspaceList` no cambió: ya leía `workspace.members` y `workspace.member_count`.
+- **Docs:** schema `UserWorkspaceItem` de OpenAPI actualizado con `member_count` y `members`, y descripción del endpoint `GET /api/workspace`.
+- `GET /api/workspace/:id/members` sigue existiendo para el sidebar del `WorkspaceScreen`.
+
 ## Registro técnico: CRUD mínimo de workspaces y miembros (hecho)
 
 - **Backend:** `PUT /api/workspace/:workspace_id/members/:member_id` (`updateMemberRole`) con `authMiddleware` + `workspaceMiddleware(['owner','admin'])`. Valida rol destino (`admin`/`user`), que la membresía exista en el workspace, que no sea el `owner` y que un `admin` no modifique a otro `admin`. `updateRoleById` ahora filtra por `_id` y workspace. Bloque `@openapi` agregado (el path expone `delete` + `put`).

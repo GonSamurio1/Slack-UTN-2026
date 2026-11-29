@@ -19,3 +19,27 @@ Boton de cierre de sesion: discreto, estilo texto.
   border-color: var(--error-border);
   background: var(--error-bg);
 }
+
+/* En desktop se muestra la etiqueta completa */
+.logout-button__label--short {
+  display: none;
+}
+
+/*
+  En mobile el boton se achica a "Salir" para que entre junto al resto de
+  las acciones del header, y se agranda el area tactil (minimo 40px de alto).
+*/
+@media (max-width: 768px) {
+  .logout-button {
+    min-height: 40px;
+    padding: 10px 14px;
+  }
+
+  .logout-button__label {
+    display: none;
+  }
+
+  .logout-button__label--short {
+    display: inline;
+  }
+}

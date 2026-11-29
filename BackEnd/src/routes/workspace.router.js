@@ -90,8 +90,10 @@ workspaceRouter.post('/', authMiddleware, createWorkspace);
  *     tags: [Workspaces]
  *     summary: Lista los workspaces del usuario autenticado
  *     description: |
- *       Devuelve todos los workspaces a los que pertenece el usuario autenticado
- *       (vía sus membresías, cada item combina la membresía con datos del workspace).
+ *       Devuelve todos los workspaces a los que pertenece el usuario autenticado.
+ *       Cada item combina la membresía con datos del workspace y un resumen de
+ *       miembros: `member_count` (total) y `members` (hasta 5, para los avatares).
+ *       Así el Home no necesita pedir la lista de miembros de cada workspace.
  *     security: [{ BearerAuth: [] }]
  *     responses:
  *       200:

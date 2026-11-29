@@ -4,7 +4,9 @@ Reutiliza la paleta global del proyecto (globals.css).
 */
 
 .channel-screen {
-  height: 100vh;
+  /* 100dvh en lugar de 100vh: en mobile la barra del navegador no cuenta
+     como alto, asi no aparece un scroll de pagina fantasma. */
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   background: var(--background);

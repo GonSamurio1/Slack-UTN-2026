@@ -146,7 +146,7 @@ a MongoDB responde \`503\`.
         }
       },
 
-      // Item de GET /api/workspace (membresía + datos resumidos del workspace)
+      // Item de GET /api/workspace (membresía + workspace + resumen de miembros)
       UserWorkspaceItem: {
         type: 'object',
         properties: {
@@ -154,7 +154,31 @@ a MongoDB responde \`503\`.
           member_rol: { type: 'string', enum: ['owner', 'admin', 'user'], example: 'owner' },
           workspace_id: { type: 'string', example: '665f1c9e2f4a3b0012345679' },
           workspace_nombre: { type: 'string', example: 'Equipo Backend' },
-          workspace_fecha_creacion: { type: 'string', format: 'date-time' }
+          workspace_fecha_creacion: { type: 'string', format: 'date-time' },
+          member_count: {
+            type: 'integer',
+            description: 'Cantidad total de miembros del workspace',
+            example: 3
+          },
+          members: {
+            type: 'array',
+            description: 'Hasta 5 miembros del workspace, para mostrar los avatares en el Home',
+            maxItems: 5,
+            items: {
+              type: 'object',
+              properties: {
+                _id: { type: 'string', example: '665f1c9e2f4a3b0012345680' },
+                id_usuario: {
+                  type: 'object',
+                  properties: {
+                    _id: { type: 'string', example: '665f1c9e2f4a3b0012345678' },
+                    nombre: { type: 'string', example: 'Gonza' },
+                    email: { type: 'string', format: 'email', example: 'gonza@mail.com' }
+                  }
+                }
+              }
+            }
+          }
         }
       },
 

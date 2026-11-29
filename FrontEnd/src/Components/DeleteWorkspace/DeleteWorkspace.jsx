@@ -71,8 +71,15 @@ export default function DeleteWorkspace() {
         className="delete-workspace__button"
         onClick={handleDelete}
         disabled={loading}
+        aria-label={loading ? 'Eliminando espacio' : 'Eliminar espacio'}
       >
-        {loading ? 'Eliminando...' : 'Eliminar espacio'}
+        {loading ? 'Eliminando...' : (
+          <>
+            {/* Etiqueta completa en desktop y corta en mobile (ver DeleteWorkspace.css) */}
+            <span className="delete-workspace__label">Eliminar espacio</span>
+            <span className="delete-workspace__label--short" aria-hidden="true">Eliminar</span>
+          </>
+        )}
       </button>
 
       {error && (
