@@ -9,7 +9,6 @@ import errorHandlerMiddleware from "./middlewares/error.middleware.js";
 // ROUTES -->
 import authRouter from "./routes/auth.router.js";
 import workspaceRouter from "./routes/workspace.router.js";
-import userRouter from "./routes/user.router.js";
 import channelRouter from "./routes/channel.router.js";
 import swaggerUi from "swagger-ui-express";
 import swaggerSpec from "./docs/openapi.config.js";
@@ -36,7 +35,6 @@ app.use(async (req, res, next) => {
 
 // Rutas
 app.use('/api/auth', authRouter);
-app.use('/api/user', userRouter);
 app.use('/api/workspace', workspaceRouter);
 app.use('/api/workspace', channelRouter);
 

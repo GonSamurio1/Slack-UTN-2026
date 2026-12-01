@@ -1,4 +1,5 @@
 import channelRepository from "../repositories/channel.repository.js";
+import messageChannelRepository from "../repositories/message-channel.repository.js";
 import ServerError from "../utils/error.util.js";
 
 /*
@@ -96,6 +97,9 @@ export async function deleteChannelById(workspace_id, channel_id) {
   const channel = await getChannelById(workspace_id, channel_id);
 
   const channelDeleted = await channelRepository.deleteById(channel._id);
+
+  // Borrado en cascada: los mensajes del canal no deben quedar huerfanos -->
+  await messageChannelRepository.deleteManyByChannelId(channel._id);
 
   return channelDeleted;
 }

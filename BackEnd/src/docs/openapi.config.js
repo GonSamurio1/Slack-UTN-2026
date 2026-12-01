@@ -52,7 +52,6 @@ a MongoDB responde \`503\`.
 
   tags: [
     { name: 'Auth', description: 'Autenticación y gestión de cuentas (públicos, sin token)' },
-    { name: 'Users', description: 'Consulta de usuarios registrados (requieren token JWT)' },
     { name: 'Workspaces', description: 'Espacios de trabajo y gestión de miembros (requieren token JWT)' },
     { name: 'Channels', description: 'Canales de un workspace: CRUD completo (requieren token JWT)' }
   ],
@@ -289,7 +288,6 @@ const swaggerSpec = swaggerJsdoc({
   // en local y en Vercel (donde el cwd puede variar).
   apis: [
     path.resolve(__dirname, '../routes/auth.router.js').replace(/\\/g, '/'),
-    path.resolve(__dirname, '../routes/user.router.js').replace(/\\/g, '/'),
     path.resolve(__dirname, '../routes/workspace.router.js').replace(/\\/g, '/'),
     path.resolve(__dirname, '../routes/channel.router.js').replace(/\\/g, '/')
   ]

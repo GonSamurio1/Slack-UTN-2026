@@ -272,64 +272,6 @@ export async function workspaceMemberesList(req, res) {
   });
 }
 
-// Agregar un miembro existente al workspace por email (owner/admin) -->
-export async function addMember(req, res) {
-  const { workspace_id } = req.params
-  const { email, rol = 'user' } = req.body || {}
-
-  if (!email || typeof email !== 'string' || email.trim() === '') {
-    throw new ServerError('El email del usuario es obligatorio', 400)
-  }
-
-  const emailNormalizado = email.trim()
-
-  if (!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailNormalizado))) {
-    throw new ServerError('El email no tiene un formato valido', 400)
-  }
-
-  if (rol !== 'admin' && rol !== 'user') {
-    throw new ServerError('Rol invalido para ejecutar esta accion', 400)
-  }
-
-  const userExist = await userRepository.getByEmail(emailNormalizado)
-
-  if (!userExist) {
-    throw new ServerError('Usuario no encontrado', 404)
-  }
-
-  // La alta directa (opción A): se agrega automaticamente,
-  // no hay invitación que el usuario deba aceptar
-  if (!userExist.emailVerificado) {
-    throw new ServerError('El usuario todavía no verificó su email', 400)
-  }
-
-  const userWithMembership = await memberRepository.getMembershipByUserAndWorkspace(userExist._id, workspace_id)
-
-  if (userWithMembership) {
-    throw new ServerError('El usuario ya pertenece a este espacio de trabajo', 400)
-  }
-
-  let memberCreated;
-  try {
-    memberCreated = await memberRepository.create(userExist._id, workspace_id, rol)
-  } catch (error) {
-    // Si dos adds pasan al mismo instante, el índice único mata uno; devolvemos 400
-    if (error.code === 'E11000' || error.code === 11000) {
-      throw new ServerError('El usuario ya pertenece a este espacio de trabajo', 400)
-    }
-    throw error;
-  }
-
-  return res.status(201).json({
-    ok: true,
-    status: 201,
-    message: 'Miembro agregado correctamente',
-    data: {
-      member: memberCreated
-    }
-  })
-}
-
 /* ------------------------------------------------------------------ */
 /* Invitaciones por mail                                               */
 /* ------------------------------------------------------------------ */

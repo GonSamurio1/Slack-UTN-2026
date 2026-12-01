@@ -37,11 +37,6 @@ class UserRepository {
     const result = await User.findOne({ email: email }).select('+password')
     return result
   }
-  // FILTRAR POR ID -->
-  async getById(userId) {
-    const result = await User.findById(userId)
-    return result
-  }
   // MUESTRA TODOS LOS USUARIOS QUE CUMPLAN CON EL TERMINO DADO -->
   async getBySearchTerm(term) {
     const result = await User.find({
@@ -64,11 +59,6 @@ class UserRepository {
         $lt: new Date(maxDate) // Establece una fecha maxima
       }
     })
-    return result
-  }
-  // MUESTRA USUARIOS EN LA DB -->
-  async getUsers() {
-    const result = await User.find()
     return result
   }
 

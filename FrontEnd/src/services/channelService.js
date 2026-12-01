@@ -88,6 +88,62 @@ export async function getChannelById(workspace_id, channel_id) {
 }
 
 /*
+Actualizar el nombre y la descripcion de un canal (owner/admin).
+El nombre es obligatorio y no puede repetirse dentro del workspace.
+Endpoint: PUT /api/workspace/:workspace_id/channels/:channel_id
+*/
+export async function updateChannel(workspace_id, channel_id, name, description) {
+  const auth_token = localStorage.getItem('auth_token')
+  const response_http = await fetch(
+    API_URL + '/api/workspace/' + workspace_id + '/channels/' + channel_id,
+    {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${auth_token}`
+      },
+      body: JSON.stringify({
+        name: name,
+        description: description
+      })
+    }
+  )
+
+  const response_body = await response_http.json()
+
+  if (!response_body.ok) {
+    throw new Error(response_body.message)
+  }
+
+  return response_body
+}
+
+/*
+Eliminar un canal y sus mensajes (owner/admin).
+Endpoint: DELETE /api/workspace/:workspace_id/channels/:channel_id
+*/
+export async function deleteChannel(workspace_id, channel_id) {
+  const auth_token = localStorage.getItem('auth_token')
+  const response_http = await fetch(
+    API_URL + '/api/workspace/' + workspace_id + '/channels/' + channel_id,
+    {
+      method: 'DELETE',
+      headers: {
+        'Authorization': `Bearer ${auth_token}`
+      },
+    }
+  )
+
+  const response_body = await response_http.json()
+
+  if (!response_body.ok) {
+    throw new Error(response_body.message)
+  }
+
+  return response_body
+}
+
+/*
 Obtener los mensajes de un canal (con el emisor poblado, ordenados por fecha).
 Endpoint: GET /api/workspace/:workspace_id/channels/:channel_id/messages
 */

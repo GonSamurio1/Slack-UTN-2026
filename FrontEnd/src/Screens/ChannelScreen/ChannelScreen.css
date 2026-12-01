@@ -101,6 +101,7 @@ Reutiliza la paleta global del proyecto (globals.css).
 
 .channel-screen__header-info {
   min-width: 0;
+  flex: 1;
 }
 
 .channel-screen__name {
@@ -124,6 +125,132 @@ Reutiliza la paleta global del proyecto (globals.css).
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ===== Acciones de owner/admin en el header ===== */
+
+.channel-screen__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.channel-screen__edit,
+.channel-screen__delete {
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.channel-screen__edit {
+  color: var(--primary);
+  background: none;
+  border: 1px solid var(--border);
+}
+
+.channel-screen__edit:hover {
+  border-color: var(--primary);
+}
+
+.channel-screen__delete {
+  color: #c0392b;
+  background: none;
+  border: 1px solid #e6b8b2;
+}
+
+.channel-screen__delete:hover {
+  background: #fdf1ef;
+}
+
+.channel-screen__edit:disabled,
+.channel-screen__delete:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* En desktop se ve la etiqueta completa; en mobile, la corta */
+.channel-screen__action-label--short {
+  display: none;
+}
+
+/* ===== Formulario inline de edicion ===== */
+
+.channel-edit {
+  flex-shrink: 0;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  background: #FAF9FA;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.channel-edit__fields {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.channel-edit__field {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.channel-edit__field input {
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text);
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.channel-edit__field input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+.channel-edit__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.channel-edit .button.button--primary {
+  width: auto;
+  padding: 9px 18px;
+}
+
+.channel-edit__cancel {
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.channel-edit__cancel:hover {
+  color: var(--text);
+}
+
+.channel-screen__action-error {
+  flex-shrink: 0;
+  padding: 10px 24px 0;
 }
 
 /* ===== Area de mensajes ===== */
@@ -186,6 +313,40 @@ Reutiliza la paleta global del proyecto (globals.css).
 @media (max-width: 640px) {
   .channel-screen__header,
   .message-form {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  /* Header en dos filas: volver + nombre arriba, acciones abajo a la derecha */
+  .channel-screen__header {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .channel-screen__header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .channel-screen__edit,
+  .channel-screen__delete {
+    min-height: 40px;
+  }
+
+  .channel-screen__action-label {
+    display: none;
+  }
+
+  .channel-screen__action-label--short {
+    display: inline;
+  }
+
+  .channel-edit {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .channel-screen__action-error {
     padding-left: 14px;
     padding-right: 14px;
   }
