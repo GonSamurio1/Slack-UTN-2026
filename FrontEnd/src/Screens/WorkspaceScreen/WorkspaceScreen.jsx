@@ -115,7 +115,7 @@ function WorkspaceScreenContent() {
 
           <MemberList />
 
-          <AddMember />
+          {members_response && <AddMember can_manage={can_edit} />}
         </aside>
 
         {/* Area principal: vista del canal seleccionado */}

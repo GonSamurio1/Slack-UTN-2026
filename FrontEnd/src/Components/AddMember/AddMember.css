@@ -18,6 +18,10 @@ Reutiliza la paleta global y el look de los inputs del proyecto.
   box-shadow: 0 0 6px #0000001a;
 }
 
+.add-member__notice {
+  margin-top: 8px;
+}
+
 .add-member__title {
   margin: 0 0 4px;
   font-size: 14px;

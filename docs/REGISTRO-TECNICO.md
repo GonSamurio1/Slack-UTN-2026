@@ -211,3 +211,14 @@ Se completó el CRUD de canales en el front: el backend ya tenía `PUT` y `DELET
 - Responsive: en mobile el header pasa a dos filas y las etiquetas se acortan a "Editar" / "Eliminar", con botones de 40px.
 
 Verificado: `npm run build` OK (83 módulos) y prueba contra MongoDB real del borrado en cascada (canal con 2 mensajes → 0 mensajes y canal eliminado).
+
+---
+
+## Aviso de permisos al invitar miembros
+
+El backend ya exigía `owner`/`admin` para invitar (`POST .../members/invite`), pero el front mostraba el formulario a cualquier miembro y el `403` aparecía recién al enviar.
+
+- `WorkspaceScreen` pasa `can_manage={can_edit}` a `AddMember` y lo renderiza recién cuando cargó `members_response`, para no mostrar un aviso equivocado mientras se resuelve el rol.
+- Si un `user` hace clic en "Add member", no se abre el formulario: se muestra un `Alert` informativo con "No podés agregar miembros: solo los propietarios y administradores pueden hacerlo."
+- Si el usuario es `owner`/`admin`, el formulario de invitación funciona como antes.
+- Si otro owner lo asciende a `admin` y la lista se recarga, el aviso se limpia solo.

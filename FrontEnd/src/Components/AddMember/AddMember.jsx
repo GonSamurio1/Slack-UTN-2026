@@ -19,7 +19,7 @@ const ROLE_OPTIONS = [
   { value: 'admin', label: 'Administrador' }
 ]
 
-export default function AddMember() {
+export default function AddMember({ can_manage = false }) {
 
   const { workspace_id } = useMemberList()
 
@@ -27,8 +27,19 @@ export default function AddMember() {
   const [email, set_email] = useState('')
   const [rol, set_rol] = useState('user')
   const [success_message, set_success_message] = useState(null)
+  const [permission_notice, set_permission_notice] = useState(false)
 
   const { loading, response, error, sendRequest } = useRequest()
+
+  // Si el usuario pasa a owner/admin (otro owner lo asciende), el aviso deja de aplicar
+  useEffect(
+    () => {
+      if (can_manage) {
+        set_permission_notice(false)
+      }
+    },
+    [can_manage]
+  )
 
   // Cuando la invitacion sale bien: limpiar el formulario y mostrar el aviso
   useEffect(
@@ -54,6 +65,14 @@ export default function AddMember() {
 
   function abrirFormulario() {
     set_success_message(null)
+
+    // Un miembro raso no puede invitar: se le explica en vez de abrir el formulario
+    if (!can_manage) {
+      set_permission_notice(true)
+      return
+    }
+
+    set_permission_notice(false)
     set_abierto(true)
   }
 
@@ -61,6 +80,7 @@ export default function AddMember() {
     set_email('')
     set_rol('user')
     set_success_message(null)
+    set_permission_notice(false)
     set_abierto(false)
   }
 
@@ -70,6 +90,15 @@ export default function AddMember() {
         <Button type="button" onClick={abrirFormulario}>
           Add member
         </Button>
+
+        {permission_notice && (
+          <div className="add-member__notice">
+            <Alert
+              type="info"
+              message="No podés agregar miembros: solo los propietarios y administradores pueden hacerlo."
+            />
+          </div>
+        )}
       </div>
     )
   }

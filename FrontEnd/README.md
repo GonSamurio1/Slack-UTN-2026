@@ -106,7 +106,7 @@ FrontEnd/
 |---|---|---|
 | `/` | `HomeScreen` | Lista de espacios de trabajo del usuario, con contador de miembros y avatares. |
 | `/workspace/new` | `CreateWorkspaceScreen` | Crea un workspace. El creador queda como `owner`. |
-| `/workspace/:workspace_id` | `WorkspaceScreen` | Header del workspace + sidebar (canales y miembros) + alta de miembros e invitaciones. |
+| `/workspace/:workspace_id` | `WorkspaceScreen` | Header del workspace + sidebar (canales y miembros) + invitaciones por mail (solo owner/admin). |
 | `/workspace/:workspace_id/edit` | `EditWorkspaceScreen` | Edita nombre y descripción (owner/admin). |
 | `/workspace/:workspace_id/channel/new` | `CreateChannelScreen` | Crea un canal dentro del workspace. |
 | `/workspace/:workspace_id/channel/:channel_id` | `ChannelScreen` | Vista de canal: historial de mensajes, envío, edición y borrado de mensajes. Owner/admin pueden editar o eliminar el canal desde el header. |
