@@ -30,7 +30,7 @@ Bitácora de implementación del proyecto **UTN Slack** (clon simplificado de Sl
 
 **3. Entregables**
 - [x] 3.1 READMEs con documentación de endpoints y del front.
-- [ ] 3.2 Postman collection (se puede importar `/api/docs.json`).
+- [x] 3.2 Postman collection en `docs/postman/UTN-Slack-API.postman_collection.json`.
 - [x] 3.3 URLs de producción registradas en los READMEs (front: https://slack-utn-2026-sage.vercel.app/ · back: https://slackutn2026.vercel.app/).
 
 ---
@@ -269,3 +269,17 @@ Fix: `BackEnd/vercel.json` agrega los archivos con `includeFiles` dentro del bui
 ```
 
 Verificado en producción: `/api/docs/swagger-ui-bundle.js` responde `text/javascript` (1.732.839 bytes), `/api/docs/swagger-ui.css` responde `text/css` (187.956 bytes) y la UI carga con los endpoints. `/api/docs.json` sigue disponible para importar en Postman.
+
+---
+
+## Colección de Postman
+
+La colección se importó desde `/api/docs.json`, se exportó en **Collection v2.1** y quedó en `docs/postman/UTN-Slack-API.postman_collection.json`.
+
+- **26 requests** agrupadas por recurso: `auth` (6), `workspace` (5), `members` (6), `channels` (5) y `messages` (4).
+- **Variables de colección:** `baseUrl` = `https://slackutn2026.vercel.app`, `baseUrl1` = `http://localhost:8080` (para probar contra el backend local) y `token` vacía.
+- **Auth:** Bearer `{{token}}` a nivel de colección; `register` y `login` van sin auth.
+- **Login automático:** la request de login tiene un test script que guarda `data.authToken` en `token`, así que con ejecutarla una vez quedan autenticadas todas las requests protegidas.
+- Los bodies usan datos de ejemplo (`gonza@mail.com` / `secreto123`, ids de ejemplo), sin credenciales reales.
+
+Verificado: el archivo es JSON válido según el schema v2.1, tiene las 26 requests y no contiene credenciales ni tokens reales.

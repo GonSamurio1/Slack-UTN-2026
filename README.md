@@ -102,7 +102,7 @@ Queda en `http://localhost:5173`.
 | Validación de input | ✅ en controllers/services (no como middleware dedicado) |
 | Documentación de endpoints | ✅ en `BackEnd/README.md` + Swagger |
 | README por proyecto | ✅ `BackEnd/README.md` y `FrontEnd/README.md` |
-| Postman collection | ⏳ pendiente (se puede importar `/api/docs.json`) |
+| Postman collection | ✅ [`docs/postman/UTN-Slack-API.postman_collection.json`](./docs/postman/UTN-Slack-API.postman_collection.json) (26 requests) |
 | URLs de producción | ✅ frontend y backend publicados (ver [Demo](#demo)) |
 
 ---
@@ -110,4 +110,5 @@ Queda en `http://localhost:5173`.
 ## Notas
 
 - El backend expone la spec OpenAPI en `/api/docs.json`, lista para importar en Postman o Insomnia.
+- **Colección de Postman:** importá [`docs/postman/UTN-Slack-API.postman_collection.json`](./docs/postman/UTN-Slack-API.postman_collection.json). Trae los 26 endpoints agrupados por recurso. Revisá que `baseUrl` apunte al backend (`https://slackutn2026.vercel.app` o `http://localhost:8080`) y ejecutá **Login** una vez: el script de la request guarda el JWT en la variable `token`, que ya usan el resto de las requests protegidas.
 - El detalle de cada bloque de trabajo, con las verificaciones end-to-end, está en [`docs/REGISTRO-TECNICO.md`](./docs/REGISTRO-TECNICO.md).

@@ -226,6 +226,8 @@ Middlewares de ruta:
 | `/api/docs` | UI de Swagger. Usar **Authorize** con el `authToken` del login para probar los endpoints protegidos. |
 | `/api/docs.json` | Spec OpenAPI 3.0 en JSON, para importar en Postman, Insomnia u otras herramientas. |
 
+La colección de Postman ya exportada está en [`docs/postman/UTN-Slack-API.postman_collection.json`](../docs/postman/UTN-Slack-API.postman_collection.json).
+
 La definición global vive en `src/docs/openapi.config.js` y cada endpoint se documenta con comentarios `@openapi` en `src/routes/*.router.js`.
 
 ---
