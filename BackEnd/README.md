@@ -282,8 +282,11 @@ Fuera de alcance del prototipo:
 
 El proyecto se despliega como función serverless (`src/main.js` exporta `app`; `app.listen` solo corre en desarrollo).
 
-- URL de producción: `https://TU-BACKEND.vercel.app` *(completar al subir)*
-- Variables de entorno a configurar en Vercel: las mismas de la tabla anterior, con `URL_BACKEND` y `URL_FRONTEND` apuntando a las URLs públicas.
+- URL de producción: https://slackutn2026.vercel.app/
+- Swagger en producción: https://slackutn2026.vercel.app/api/docs
+- Variables de entorno a configurar en Vercel (las mismas de la tabla anterior):
+  - `URL_BACKEND=https://slackutn2026.vercel.app`
+  - `URL_FRONTEND=https://slack-utn-2026-sage.vercel.app`
 
 ---
 

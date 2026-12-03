@@ -179,5 +179,5 @@ Las pantallas de workspace, canal y el listado de espacios de trabajo mantienen 
 
 El proyecto se despliega como sitio estático; `vercel.json` reescribe todas las rutas a `index.html` para que el ruteo de la SPA funcione al recargar.
 
-- URL de producción: `https://TU-FRONTEND.vercel.app` *(completar al subir)*
-- Variable a configurar en Vercel: `VITE_APP_URL_BACKEND` con la URL pública del backend.
+- URL de producción: https://slack-utn-2026-sage.vercel.app/
+- Variable a configurar en Vercel: `VITE_APP_URL_BACKEND=https://slackutn2026.vercel.app` (sin barra final).

@@ -31,7 +31,7 @@ Bitácora de implementación del proyecto **UTN Slack** (clon simplificado de Sl
 **3. Entregables**
 - [x] 3.1 READMEs con documentación de endpoints y del front.
 - [ ] 3.2 Postman collection (se puede importar `/api/docs.json`).
-- [ ] 3.3 URLs de producción registradas en los READMEs.
+- [x] 3.3 URLs de producción registradas en los READMEs (front: https://slack-utn-2026-sage.vercel.app/ · back: https://slackutn2026.vercel.app/).
 
 ---
 

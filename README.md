@@ -36,9 +36,9 @@ Clon simplificado de **Slack** desarrollado como trabajo práctico: espacios de 
 
 | Servicio | URL |
 |---|---|
-| Frontend | `https://TU-FRONTEND.vercel.app` *(completar al publicar)* |
-| Backend | `https://TU-BACKEND.vercel.app` *(completar al publicar)* |
-| Swagger | `https://TU-BACKEND.vercel.app/api/docs` |
+| Frontend | [slack-utn-2026-sage.vercel.app](https://slack-utn-2026-sage.vercel.app/) |
+| Backend | [slackutn2026.vercel.app](https://slackutn2026.vercel.app/) |
+| Swagger | [slackutn2026.vercel.app/api/docs](https://slackutn2026.vercel.app/api/docs) |
 
 ---
 
@@ -103,7 +103,7 @@ Queda en `http://localhost:5173`.
 | Documentación de endpoints | ✅ en `BackEnd/README.md` + Swagger |
 | README por proyecto | ✅ `BackEnd/README.md` y `FrontEnd/README.md` |
 | Postman collection | ⏳ pendiente (se puede importar `/api/docs.json`) |
-| URLs de producción | ⏳ pendiente de completar |
+| URLs de producción | ✅ frontend y backend publicados (ver [Demo](#demo)) |
 
 ---
 
