@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
 import useWorkspaceList from "../../hooks/useWorkspaceList";
+import slackLogo from "../../assets/slack-logo.png";
 import "./WorkspaceList.css";
 
 /*
 Imagen del espacio de trabajo (comun a todos por ahora).
-Cuando existan logos propios por workspace, este dato vendra del backend.
+Es el isotipo de Slack del proyecto; cuando cada workspace tenga su propio
+logo, este dato vendra del backend.
 */
-const WORKSPACE_IMAGE_URL = "https://a.slack-edge.com/80588/img/avatars-teams/ava_0018-88.png";
+const WORKSPACE_IMAGE_URL = slackLogo;
 
 /*
 Paleta para los avatares de miembros: se asigna un color por posicion,

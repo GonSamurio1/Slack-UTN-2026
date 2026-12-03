@@ -160,6 +160,7 @@ Las pantallas de acceso y formularios (`login`, `register`, verificación, recup
 - Inputs con borde redondeado y foco con anillo en el color principal.
 - Botón violeta de ancho completo.
 - Parábolas moradas decorativas arriba y abajo, como fondo y con espacio reservado: nunca tapan el logo ni los textos.
+- El Home (`/`) usa el mismo isotipo para el logo de bienvenida y como imagen por defecto de cada espacio de trabajo, en lugar del antiguo trébol hecho con CSS.
 
 Las pantallas de workspace, canal y el listado de espacios de trabajo mantienen su diseño anterior.
 

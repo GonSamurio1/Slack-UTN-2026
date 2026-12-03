@@ -31,14 +31,12 @@
   color: inherit;
 }
 
-/* Imagen circular del workspace */
+/* Imagen del workspace: el isotipo de Slack va sin fondo ni sombra */
 .workspace-list__image {
   width: 48px;
   height: 48px;
-  border-radius: var(--radius-md);
-  object-fit: cover;
+  object-fit: contain;
   flex-shrink: 0;
-  box-shadow: 0 1px 4px rgba(29, 28, 29, 0.15);
 }
 
 /* Nombre y miembros */

@@ -236,6 +236,7 @@ Se adaptaron las pantallas de acceso y formularios a la referencia `referencias/
 - Títulos en Open Sans 700, más chicos: hasta 40px en desktop y 27px en mobile.
 - Parábolas moradas decorativas arriba y abajo (mismo violeta `--primary` de los botones), dibujadas como fondos con `radial-gradient` para que siempre queden detrás del contenido. El `padding` de `.auth-screen` se calcula con `--curve-height` + `--curve-gap`, así el logo y los textos nunca tocan el morado; en mobile la curva baja a 56px.
 - Los mails de verificación, restablecimiento e invitación también muestran el logo real (`${URL_FRONTEND}/slack-logo.png`) junto al wordmark "slack", en el header violeta.
+- El Home dejó el trébol hecho con CSS: `Components/Logo` y la imagen por defecto de cada workspace usan ahora `src/assets/slack-logo.png`.
 - Pantallas migradas: `LoginScreen`, `RegisterScreen`, `ForgotPasswordScreen`, `ResetPasswordScreen`, `ResendEmailVerificationScreen`, `VerifyEmailScreen`, `CreateWorkspaceScreen`, `EditWorkspaceScreen`, `CreateChannelScreen` y `AcceptInviteScreen`.
 - Cada pantalla tiene su propio título y bajada (iniciar sesión, crear cuenta, restablecer contraseña, crear workspace, crear canal, etc.).
 - `TextField.css` — inputs con borde visible y esquinas de 8px; el foco agrega un anillo suave en el color principal.
