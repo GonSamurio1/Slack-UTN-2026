@@ -30,19 +30,6 @@ API REST del clon simplificado de **Slack**: espacios de trabajo con miembros y 
 
 ---
 
-## Instalación
-
-```bash
-cd BackEnd
-npm install
-# crear el archivo .env con las variables de la sección siguiente
-npm run dev
-```
-
-El servidor queda escuchando en `http://localhost:8080` (o el `PORT` configurado).
-
----
-
 ## Variables de entorno
 
 | Variable | Obligatoria | Descripción |
@@ -70,15 +57,6 @@ GMAIL_PASSWORD=abcd efgh ijkl mnop
 URL_BACKEND=http://localhost:8080
 URL_FRONTEND=http://localhost:5173
 ```
-
----
-
-## Scripts
-
-| Comando | Descripción |
-|---|---|
-| `npm start` | Inicia el servidor con Node. |
-| `npm run dev` | Inicia el servidor con recarga automática (`node --watch`). |
 
 ---
 

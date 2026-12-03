@@ -27,19 +27,6 @@ Interfaz web del clon simplificado de **Slack**: registro y login con verificaci
 
 ---
 
-## Instalación
-
-```bash
-cd FrontEnd
-npm install
-# crear el archivo .env (ver abajo)
-npm run dev
-```
-
-La app queda en `http://localhost:5173`.
-
----
-
 ## Variables de entorno
 
 | Variable | Obligatoria | Descripción |
@@ -53,16 +40,6 @@ VITE_APP_URL_BACKEND=http://localhost:8080
 ```
 
 > Vite solo expone al cliente las variables que empiezan con `VITE_`. En Vercel hay que configurar la misma variable apuntando a la URL pública del backend y volver a desplegar.
-
----
-
-## Scripts
-
-| Comando | Descripción |
-|---|---|
-| `npm run dev` | Dev server con HMR en `http://localhost:5173`. |
-| `npm run build` | Build de producción en `dist/`. |
-| `npm run preview` | Sirve el build de producción localmente. |
 
 ---
 

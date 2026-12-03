@@ -48,62 +48,34 @@ Clon simplificado de **Slack** desarrollado como trabajo práctico: espacios de 
 UTN_Slack/
 ├── BackEnd/            # API REST (Express + MongoDB)
 ├── FrontEnd/           # SPA (React + Vite)
-├── docs/               # Registro técnico
+├── docs/               # Registro técnico y colección de Postman
 ├── referencias/        # Consigna y prototipo
 └── README.md
 ```
 
 ---
 
-## Cómo correrlo localmente
-
-Requiere **Node.js 20+** y una base **MongoDB** (Atlas o local).
-
-### 1. Backend
-
-```bash
-cd BackEnd
-npm install
-# crear BackEnd/.env con las variables de BackEnd/README.md
-npm run dev
-```
-
-Queda en `http://localhost:8080` (o el `PORT` configurado). La documentación de la API está en `http://localhost:8080/api/docs`.
-
-### 2. Frontend
-
-En otra terminal:
-
-```bash
-cd FrontEnd
-npm install
-# crear FrontEnd/.env con VITE_APP_URL_BACKEND=http://localhost:8080
-npm run dev
-```
-
-Queda en `http://localhost:5173`.
-
----
-
 ## Requisitos del trabajo práctico
 
-| Requisito | Estado |
+Lista de control de la consigna: no es una autoevaluación ni una nota, solo un mapa de qué cubre cada punto.
+
+| Requisito | Detalle |
 |---|---|
-| CRUD de Workspace | ✅ |
-| CRUD de Member | ✅ (alta por invitación, edición de rol y expulsión) |
-| Registro, verificación de email y login | ✅ |
-| JWT con expiración y rutas protegidas | ✅ |
-| Contraseñas hasheadas con bcrypt | ✅ |
-| Variables de entorno con dotenv | ✅ |
-| Envío de mails con Nodemailer | ✅ |
-| MongoDB como base de datos | ✅ |
-| Arquitectura en capas | ✅ (`routes → middlewares → controllers → services/repositories → models`) |
-| Middlewares: CORS, autenticación y manejo de errores | ✅ |
-| Validación de input | ✅ en controllers/services (no como middleware dedicado) |
-| Documentación de endpoints | ✅ en `BackEnd/README.md` + Swagger |
-| README por proyecto | ✅ `BackEnd/README.md` y `FrontEnd/README.md` |
-| Postman collection | ✅ [`docs/postman/UTN-Slack-API.postman_collection.json`](./docs/postman/UTN-Slack-API.postman_collection.json) (26 requests) |
-| URLs de producción | ✅ frontend y backend publicados (ver [Demo](#demo)) |
+| CRUD de Workspace | Alta, listado, edición y borrado. |
+| CRUD de Member | Alta por invitación, edición de rol y expulsión. |
+| Registro, verificación de email y login | Flujo completo, con verificación de la cuenta por mail. |
+| JWT con expiración y rutas protegidas | Middleware de autenticación en el backend. |
+| Contraseñas hasheadas con bcrypt | Hash al registrar y comparación al iniciar sesión. |
+| Variables de entorno con dotenv | Configuración centralizada en `src/config`. |
+| Envío de mails con Nodemailer | Verificación de cuenta, reset de contraseña e invitaciones. |
+| MongoDB como base de datos | Mongoose, con un modelo por entidad. |
+| Arquitectura en capas | `routes → middlewares → controllers → services/repositories → models`. |
+| Middlewares: CORS, autenticación y manejo de errores | CORS y errores en `src/main.js`; autenticación en las rutas protegidas. |
+| Validación de input | En controllers/services, sin middleware dedicado. |
+| Documentación de endpoints | `BackEnd/README.md` + Swagger en `/api/docs`. |
+| README por proyecto | `BackEnd/README.md` y `FrontEnd/README.md`. |
+| Postman collection | [`docs/postman/UTN-Slack-API.postman_collection.json`](./docs/postman/UTN-Slack-API.postman_collection.json) (26 requests). |
+| URLs de producción | Frontend y backend publicados (ver [Demo](#demo)). |
 
 ---
 
