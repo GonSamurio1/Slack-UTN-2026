@@ -245,3 +245,27 @@ Se adaptaron las pantallas de acceso y formularios a la referencia `referencias/
 - Se eliminaron los CSS por pantalla que quedaron sin uso al centralizar el layout.
 
 Verificado: `npm run build` OK (78 módulos) y asset del logo incluido en `dist/`.
+
+---
+
+## Fix: Swagger UI en blanco en Vercel
+
+En el deploy público `/api/docs` quedaba en blanco. La consola mostraba `Uncaught SyntaxError: Unexpected token '<'` en `swagger-ui-bundle.js` y `SwaggerUIBundle is not defined`: los pedidos de `swagger-ui-bundle.js`, `swagger-ui-standalone-preset.js` y `swagger-ui.css` devolvían el HTML de la propia página con `Content-Type: text/html` (3106 bytes).
+
+Causa: `swagger-ui-express` sirve esos assets con `express.static` desde `node_modules/swagger-ui-dist`, y el bundler de Vercel no copia los archivos estáticos de esa dependencia dentro de la función. El HTML y `swagger-ui-init.js` (que se generan en memoria) sí funcionaban, por eso la página quedaba vacía en vez de dar 404.
+
+Fix: `BackEnd/vercel.json` agrega los archivos con `includeFiles` dentro del build de `@vercel/node`:
+
+```json
+"config": {
+  "includeFiles": [
+    "node_modules/swagger-ui-dist/swagger-ui-bundle.js",
+    "node_modules/swagger-ui-dist/swagger-ui-standalone-preset.js",
+    "node_modules/swagger-ui-dist/swagger-ui.css",
+    "node_modules/swagger-ui-dist/favicon-16x16.png",
+    "node_modules/swagger-ui-dist/favicon-32x32.png"
+  ]
+}
+```
+
+Verificado en producción: `/api/docs/swagger-ui-bundle.js` responde `text/javascript` (1.732.839 bytes), `/api/docs/swagger-ui.css` responde `text/css` (187.956 bytes) y la UI carga con los endpoints. `/api/docs.json` sigue disponible para importar en Postman.
