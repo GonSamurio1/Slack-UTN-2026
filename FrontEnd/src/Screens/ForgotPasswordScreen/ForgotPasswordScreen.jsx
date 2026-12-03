@@ -6,8 +6,7 @@ import { forgotPassword } from '../../services/authService'
 import TextField from '../../Components/Form/TextField'
 import Button from '../../Components/Form/Button'
 import Alert from '../../Components/Alert/Alert'
-import Logo from '../../Components/Logo/Logo'
-import './ForgotPasswordScreen.css'
+import AuthLayout from '../../Components/AuthLayout/AuthLayout'
 
 /*
 Pantalla para solicitar el restablecimiento de contraseña.
@@ -46,46 +45,41 @@ function ForgotPasswordScreen() {
   const errorMessage = getErrorMessage(error)
 
   return (
-    <main className="forgot-password-screen">
-      <section className="forgot-password-intro">
-        <h1 className="forgot-password-intro__title">Bienvenido a Slack.</h1>
-        <p className="forgot-password-intro__subtitle">
-          Te ayudamos a recuperar tu contraseña
-        </p>
-      </section>
-      <section className="forgot-password-card">
-        <Logo size={60} className="forgot-password-card__logo" />
-        <h2 className="forgot-password-card__title">Olvide mi contraseña</h2>
-        <form className="forgot-password-card__form" onSubmit={handleSubmit}>
-          <TextField
-            label="Email:"
-            name="email"
-            id="email"
-            type="email"
-            value={formState.email}
-            onChange={handleChangeInput}
-          />
-          <Button type="submit" loading={loading}>
-            Enviar mail
-          </Button>
-        </form>
-        <p className="forgot-password-card__login-hint">
-          Ya recordaste tu contraseña?{' '}
-          <Link className="forgot-password-card__login-link" to="/login">
-            Inicia sesion
-          </Link>
-        </p>
-        {errorMessage && !loading && (
-          <Alert type="error" message={errorMessage} />
-        )}
-        {response && !loading && (
-          <Alert
-            type="success"
-            message="Si tu cuenta existe, te enviamos un mail con los pasos para restablecer tu contraseña. Revisa tu casilla."
-          />
-        )}
-      </section>
-    </main>
+    <AuthLayout
+      title="Restablecé tu contraseña"
+      subtitle="Escribí el correo electrónico de tu cuenta y te enviaremos un link para crear una contraseña nueva."
+    >
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <TextField
+          label="Correo electrónico"
+          name="email"
+          id="email"
+          type="email"
+          value={formState.email}
+          onChange={handleChangeInput}
+        />
+        <Button type="submit" loading={loading}>
+          Enviar correo
+        </Button>
+      </form>
+
+      <p className="auth-hint">
+        ¿Ya la recordaste?{' '}
+        <Link className="auth-link" to="/login">
+          Iniciá sesión
+        </Link>
+      </p>
+
+      {errorMessage && !loading && (
+        <Alert type="error" message={errorMessage} />
+      )}
+      {response && !loading && (
+        <Alert
+          type="success"
+          message="Si tu cuenta existe, te enviamos un correo con los pasos para restablecer tu contraseña. Revisá tu casilla."
+        />
+      )}
+    </AuthLayout>
   )
 }
 

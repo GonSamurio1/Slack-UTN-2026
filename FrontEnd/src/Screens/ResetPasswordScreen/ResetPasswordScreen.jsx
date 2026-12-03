@@ -6,8 +6,7 @@ import { resetPassword } from '../../services/authService'
 import TextField from '../../Components/Form/TextField'
 import Button from '../../Components/Form/Button'
 import Alert from '../../Components/Alert/Alert'
-import Logo from '../../Components/Logo/Logo'
-import './ResetPasswordScreen.css'
+import AuthLayout from '../../Components/AuthLayout/AuthLayout'
 
 /*
 Pantalla a la que llega el usuario al hacer clic en el link del correo de
@@ -73,54 +72,49 @@ function ResetPasswordScreen() {
   )
 
   return (
-    <main className="reset-password-screen">
-      <section className="reset-password-intro">
-        <h1 className="reset-password-intro__title">Bienvenido a Slack.</h1>
-        <p className="reset-password-intro__subtitle">
-          Elegi una nueva contraseña para tu cuenta
-        </p>
-      </section>
-      <section className="reset-password-card">
-        <Logo size={60} className="reset-password-card__logo" />
-        <h2 className="reset-password-card__title">Restablecer contraseña</h2>
-        <form className="reset-password-card__form" onSubmit={handleSubmit}>
-          <TextField
-            label="Nueva contraseña:"
-            name="password"
-            id="password"
-            type="password"
-            value={formState.password}
-            onChange={handleChangeInput}
-          />
-          <TextField
-            label="Confirmar contraseña:"
-            name="confirmPassword"
-            id="confirmPassword"
-            type="password"
-            value={formState.confirmPassword}
-            onChange={handleChangeInput}
-          />
-          <Button type="submit" loading={loading}>
-            Restablecer contraseña
-          </Button>
-        </form>
-        <p className="reset-password-card__login-hint">
-          Ya restableciste tu contraseña?{' '}
-          <Link className="reset-password-card__login-link" to="/login">
-            Inicia sesion
-          </Link>
-        </p>
-        {errorMessage && !loading && (
-          <Alert type="error" message={errorMessage} />
-        )}
-        {response && !loading && (
-          <Alert
-            type="success"
-            message="Contrasenia restablecida con exito. Te redireccionamos al login..."
-          />
-        )}
-      </section>
-    </main>
+    <AuthLayout
+      title="Elegí una nueva contraseña"
+      subtitle="Ingresá y confirmá tu nueva contraseña para volver a entrar a tu cuenta."
+    >
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <TextField
+          label="Nueva contraseña"
+          name="password"
+          id="password"
+          type="password"
+          value={formState.password}
+          onChange={handleChangeInput}
+        />
+        <TextField
+          label="Confirmar contraseña"
+          name="confirmPassword"
+          id="confirmPassword"
+          type="password"
+          value={formState.confirmPassword}
+          onChange={handleChangeInput}
+        />
+        <Button type="submit" loading={loading}>
+          Restablecer contraseña
+        </Button>
+      </form>
+
+      <p className="auth-hint">
+        ¿Ya la restableciste?{' '}
+        <Link className="auth-link" to="/login">
+          Iniciá sesión
+        </Link>
+      </p>
+
+      {errorMessage && !loading && (
+        <Alert type="error" message={errorMessage} />
+      )}
+      {response && !loading && (
+        <Alert
+          type="success"
+          message="Contraseña restablecida con éxito. Te redireccionamos al inicio de sesión..."
+        />
+      )}
+    </AuthLayout>
   )
 }
 

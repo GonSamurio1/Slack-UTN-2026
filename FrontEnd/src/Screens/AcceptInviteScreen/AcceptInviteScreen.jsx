@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import useRequest from '../../hooks/useRequest'
 import { acceptWorkspaceInvite, getWorkspaceInvitation } from '../../services/workspaceService'
-import Logo from '../../Components/Logo/Logo'
 import Button from '../../Components/Form/Button'
 import Alert from '../../Components/Alert/Alert'
+import AuthLayout from '../../Components/AuthLayout/AuthLayout'
 import './AcceptInviteScreen.css'
 
 /*
@@ -88,81 +88,81 @@ function AcceptInviteScreen() {
     navigate('/workspace/' + workspace_id)
   }
 
+  /*
+    El titulo cambia segun el estado de la invitacion (cargando, error,
+    aceptada o pendiente). El resto del contenido se arma abajo.
+  */
+  let title = 'Te invitaron a un espacio de trabajo'
+  let subtitle = null
+
+  if (previewError) {
+    title = 'Invitación no disponible'
+  } else if (aceptada) {
+    title = yaEraMiembro ? 'Ya sos parte' : '¡Invitación aceptada!'
+  } else if (!invitation) {
+    title = 'Invitación'
+    subtitle = 'Estamos cargando la invitación, aguardá un momento...'
+  }
+
   return (
-    <main className="accept-invite-screen">
-      <section className="accept-invite-card">
-        <Logo size={60} className="accept-invite-card__logo" />
+    <AuthLayout title={title} subtitle={subtitle}>
+      {previewError ? (
+        <>
+          <Alert type="error" message={previewError} />
+          <Button type="button" onClick={() => navigate('/')}>
+            Volver al inicio
+          </Button>
+        </>
+      ) : aceptada ? (
+        <>
+          <Alert type="success" message={accept.response.message} />
+          <Button type="button" onClick={irAlWorkspace}>
+            Ir al workspace
+          </Button>
+        </>
+      ) : !invitation ? (
+        <span className="auth-loader" />
+      ) : (
+        <>
+          <p className="accept-invite__text">
+            <strong>{invitation.invited_by.name}</strong> te invitó a unirte a{' '}
+            <strong>{invitation.workspace.name}</strong> como{' '}
+            <strong>{roleLabel}</strong>.
+          </p>
 
-        {previewError ? (
-          <>
-            <h2 className="accept-invite-card__title">Invitacion no disponible</h2>
-            <Alert type="error" message={previewError} />
-            <Button type="button" onClick={() => navigate('/')}>
-              Volver al inicio
+          <p className="accept-invite__meta">
+            Invitación enviada a {invitation.invited_email}
+            {fechaVencimiento ? ` · Vence el ${fechaVencimiento}` : ''}
+          </p>
+
+          {invitation.already_member && (
+            <Alert type="info" message="Ya perteneces a este espacio de trabajo." />
+          )}
+
+          {acceptError && !accept.loading && (
+            <Alert type="error" message={acceptError} />
+          )}
+
+          <div className="accept-invite__actions">
+            <Button
+              type="button"
+              loading={accept.loading}
+              onClick={invitation.already_member ? irAlWorkspace : handleAceptar}
+            >
+              {invitation.already_member ? 'Ir al workspace' : 'Aceptar invitación'}
             </Button>
-          </>
-        ) : aceptada ? (
-          <>
-            <h2 className="accept-invite-card__title">
-              {yaEraMiembro ? 'Ya sos parte' : 'Invitacion aceptada'}
-            </h2>
-            <Alert type="success" message={accept.response.message} />
-            <Button type="button" onClick={irAlWorkspace}>
-              Ir al workspace
-            </Button>
-          </>
-        ) : !invitation ? (
-          <>
-            <h2 className="accept-invite-card__title">Invitacion</h2>
-            <p className="accept-invite-card__text">
-              Estamos cargando la invitacion, aguarda un momento...
-            </p>
-            <span className="accept-invite-card__loader" />
-          </>
-        ) : (
-          <>
-            <h2 className="accept-invite-card__title">Te invitaron a un espacio de trabajo</h2>
-
-            <p className="accept-invite-card__text">
-              <strong>{invitation.invited_by.name}</strong> te invito a unirte a{' '}
-              <strong>{invitation.workspace.name}</strong> como{' '}
-              <strong>{roleLabel}</strong>.
-            </p>
-
-            <p className="accept-invite-card__meta">
-              Invitacion enviada a {invitation.invited_email}
-              {fechaVencimiento ? ` · Vence el ${fechaVencimiento}` : ''}
-            </p>
-
-            {invitation.already_member && (
-              <Alert type="info" message="Ya perteneces a este espacio de trabajo." />
-            )}
-
-            {acceptError && !accept.loading && (
-              <Alert type="error" message={acceptError} />
-            )}
-
-            <div className="accept-invite-card__actions">
-              <Button
-                type="button"
-                loading={accept.loading}
-                onClick={invitation.already_member ? irAlWorkspace : handleAceptar}
-              >
-                {invitation.already_member ? 'Ir al workspace' : 'Aceptar invitacion'}
-              </Button>
-              <button
-                type="button"
-                className="accept-invite-card__decline"
-                onClick={() => navigate('/')}
-                disabled={accept.loading}
-              >
-                Ahora no
-              </button>
-            </div>
-          </>
-        )}
-      </section>
-    </main>
+            <button
+              type="button"
+              className="accept-invite__decline"
+              onClick={() => navigate('/')}
+              disabled={accept.loading}
+            >
+              Ahora no
+            </button>
+          </div>
+        </>
+      )}
+    </AuthLayout>
   )
 }
 

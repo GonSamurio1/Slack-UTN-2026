@@ -179,7 +179,9 @@ Verificado con pruebas end-to-end (con segundo usuario temporal para probar perm
 
 ## Channels CRUD
 
-Endpoints (todos requieren JWT; `workspaceMiddleware` valida membresía):- `POST /api/workspace/:workspace_id/channels` — crear canal (cualquier miembro). 400 si falta nombre, descripción >200 o nombre repetido en el workspace.
+Endpoints (todos requieren JWT; `workspaceMiddleware` valida membresía):
+
+- `POST /api/workspace/:workspace_id/channels` — crear canal (cualquier miembro). 400 si falta nombre, descripción >200 o nombre repetido en el workspace.
 - `GET /api/workspace/:workspace_id/channels` — listar canales.
 - `GET /api/workspace/:workspace_id/channels/:channel_id` — detalle (404 si no existe o no pertenece al workspace).
 - `PUT /api/workspace/:workspace_id/channels/:channel_id` — actualizar (owner/admin).
@@ -222,3 +224,23 @@ El backend ya exigía `owner`/`admin` para invitar (`POST .../members/invite`), 
 - Si un `user` hace clic en "Add member", no se abre el formulario: se muestra un `Alert` informativo con "No podés agregar miembros: solo los propietarios y administradores pueden hacerlo."
 - Si el usuario es `owner`/`admin`, el formulario de invitación funciona como antes.
 - Si otro owner lo asciende a `admin` y la lista se recarga, el aviso se limpia solo.
+
+---
+
+## Rediseño visual de acceso y formularios
+
+Se adaptaron las pantallas de acceso y formularios a la referencia `referencias/Referencia register.png`, manteniendo el responsive para celulares.
+
+- `Components/AuthLayout/` (nuevo) — layout compartido: fondo blanco, columna centrada (hasta 560px para el título y 400px para el formulario), logo de Slack (isotipo + wordmark), título grande, bajada y cuerpo del formulario. Expone clases reutilizables `.auth-form`, `.auth-hint`, `.auth-link`, `.auth-text` y `.auth-loader`.
+- Logo: se tomó `referencias/logoSLACK.png`, se le quitó el fondo de tablero incrustado y se guardó con transparencia real en `src/assets/slack-logo.png`. La misma imagen se copió a `public/slack-logo.png` para que los mails la puedan mostrar desde `${URL_FRONTEND}/slack-logo.png`.
+- Títulos en Open Sans 700, más chicos: hasta 40px en desktop y 27px en mobile.
+- Parábolas moradas decorativas arriba y abajo (mismo violeta `--primary` de los botones), dibujadas como fondos con `radial-gradient` para que siempre queden detrás del contenido. El `padding` de `.auth-screen` se calcula con `--curve-height` + `--curve-gap`, así el logo y los textos nunca tocan el morado; en mobile la curva baja a 56px.
+- Los mails de verificación, restablecimiento e invitación también muestran el logo real (`${URL_FRONTEND}/slack-logo.png`) junto al wordmark "slack", en el header violeta.
+- Pantallas migradas: `LoginScreen`, `RegisterScreen`, `ForgotPasswordScreen`, `ResetPasswordScreen`, `ResendEmailVerificationScreen`, `VerifyEmailScreen`, `CreateWorkspaceScreen`, `EditWorkspaceScreen`, `CreateChannelScreen` y `AcceptInviteScreen`.
+- Cada pantalla tiene su propio título y bajada (iniciar sesión, crear cuenta, restablecer contraseña, crear workspace, crear canal, etc.).
+- `TextField.css` — inputs con borde visible y esquinas de 8px; el foco agrega un anillo suave en el color principal.
+- En mobile el contenido se alinea arriba, el logo y el título se achican y los formularios reducen el espacio entre campos.
+- `HomeScreen`, `WorkspaceScreen` y `ChannelScreen` conservan su diseño anterior, como se pidió.
+- Se eliminaron los CSS por pantalla que quedaron sin uso al centralizar el layout.
+
+Verificado: `npm run build` OK (78 módulos) y asset del logo incluido en `dist/`.

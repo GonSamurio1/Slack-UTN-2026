@@ -30,15 +30,13 @@ export function resetPasswordTemplate(resetPasswordToken) {
               <!-- Header: aubergine Slack -->
               <tr>
                 <td align="center" style="background-color: #481A54; padding: 34px 20px 30px;">
-                  <!-- Logo trebol de 4 hojas (2x2 con border-radius) -->
+                  <!-- Logo Slack + wordmark, igual que en la web -->
                   <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin: 0 auto 16px;">
                     <tr>
-                      <td width="22" height="22" style="width: 22px; height: 22px; background-color: #36C5F0; border-radius: 50% 50% 0 50%;">&nbsp;</td>
-                      <td width="22" height="22" style="width: 22px; height: 22px; background-color: #2EB67D; border-radius: 50% 50% 50% 0;">&nbsp;</td>
-                    </tr>
-                    <tr>
-                      <td width="22" height="22" style="width: 22px; height: 22px; background-color: #E01E5A; border-radius: 50% 0 50% 50%;">&nbsp;</td>
-                      <td width="22" height="22" style="width: 22px; height: 22px; background-color: #ECB22E; border-radius: 0 50% 50% 50%;">&nbsp;</td>
+                      <td style="padding-right: 8px; vertical-align: middle;">
+                        <img src="${ENVIROMMENT.URL_FRONTEND}/slack-logo.png" width="32" height="32" alt="Slack" style="display: block; width: 32px; height: 32px; border: 0;">
+                      </td>
+                      <td style="vertical-align: middle; color: #ffffff; font-size: 26px; font-weight: 700; letter-spacing: -1px;">slack</td>
                     </tr>
                   </table>
                   <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 600;">Restablece tu contraseña</h1>

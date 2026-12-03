@@ -6,8 +6,7 @@ import useRequest from '../../hooks/useRequest'
 import TextField from '../../Components/Form/TextField'
 import Button from '../../Components/Form/Button'
 import Alert from '../../Components/Alert/Alert'
-import Logo from '../../Components/Logo/Logo'
-import './LoginScreen.css'
+import AuthLayout from '../../Components/AuthLayout/AuthLayout'
 
 function LoginScreen() {
 
@@ -72,60 +71,57 @@ function LoginScreen() {
   )
 
   return (
-    <main className="login-screen">
-      <section className="login-intro">
-        <h1 className="login-intro__title">Bienvenido a Slack.</h1>
-        <p className="login-intro__subtitle">
-          Inicia sesion con tu cuenta para continuar
-        </p>
-      </section>
-      <section className="login-card">
-        <Logo size={60} className="login-card__logo" />
-        <h2 className="login-card__title">Iniciar sesion</h2>
-        <form className="login-card__form" onSubmit={handleSubmit}>
-          <TextField
-            label="Email:"
-            name="email"
-            id="email"
-            type="email"
-            value={formState.email}
-            onChange={handleChangeInput}
-          />
-          <TextField
-            label="Password:"
-            name="password"
-            id="password"
-            type="password"
-            value={formState.password}
-            onChange={handleChangeInput}
-          />
-          <Button type="submit" loading={loading}>
-            Iniciar sesion
-          </Button>
-        </form>
-        <p className="login-card__register-hint">
-          No tenes una cuenta?{' '}
-          <Link className="login-card__register-link" to="/register">
+    <AuthLayout
+      title="Inicia sesión en Slack"
+      subtitle="Te damos la bienvenida de nuevo. Ingresá con tu correo electrónico y tu contraseña."
+    >
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <TextField
+          label="Correo electrónico"
+          name="email"
+          id="email"
+          type="email"
+          value={formState.email}
+          onChange={handleChangeInput}
+        />
+        <TextField
+          label="Contraseña"
+          name="password"
+          id="password"
+          type="password"
+          value={formState.password}
+          onChange={handleChangeInput}
+        />
+        <Button type="submit" loading={loading}>
+          Iniciar sesión
+        </Button>
+      </form>
+
+      <div className="auth-hints">
+        <p className="auth-hint">
+          ¿No tenés una cuenta?{' '}
+          <Link className="auth-link" to="/register">
             Registrate
           </Link>
         </p>
-        <p className="login-card__register-hint">
-          No recibiste el mail de verificacion?{' '}
-          <Link className="login-card__register-link" to="/resend-email-verification">
+        <p className="auth-hint">
+          ¿No recibiste el correo de verificación?{' '}
+          <Link className="auth-link" to="/resend-email-verification">
             Reenviar
           </Link>
         </p>
-        <p className="login-card__register-hint">
-          Olvidaste tu contraseña?{' '}
-          <Link className="login-card__register-link" to="/forgot-password">
-            Olvide mi contraseña
+        <p className="auth-hint">
+          ¿Olvidaste tu contraseña?{' '}
+          <Link className="auth-link" to="/forgot-password">
+            Recuperala
           </Link>
         </p>
-        {errorMessage && !loading && (
-          <Alert type="error" message={errorMessage} />
-        )}
-      </section>
-    </main>
+      </div>
+
+      {errorMessage && !loading && (
+        <Alert type="error" message={errorMessage} />
+      )}
+    </AuthLayout>
   )
 }
 

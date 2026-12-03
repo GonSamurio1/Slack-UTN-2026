@@ -1,7 +1,6 @@
 /*
-Estados de carga y error de la pantalla de edicion de workspace.
-El layout general (fondo, curvas, tarjeta y formulario) se reutiliza
-importando CreateWorkspaceScreen.css desde el componente.
+  Estados de carga y error de la pantalla de edicion de workspace.
+  El layout general (logo, titulo y formulario) viene de AuthLayout.
 */
 
 .edit-workspace-screen__state {
@@ -16,28 +15,16 @@ importando CreateWorkspaceScreen.css desde el componente.
   margin: 0;
 }
 
-.edit-workspace-screen__loader {
-  width: 28px;
-  height: 28px;
-  border: 3px solid var(--border);
-  border-top-color: var(--primary);
-  border-radius: 50%;
-  animation: edit-workspace-spin 0.7s linear infinite;
-}
-
-@keyframes edit-workspace-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .edit-workspace-screen__state-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 16px;
 }
 
 .edit-workspace-screen__retry {
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   color: var(--primary);
@@ -54,7 +41,6 @@ importando CreateWorkspaceScreen.css desde el componente.
 /* Link para volver al detalle, debajo del formulario */
 .edit-workspace-screen__back {
   display: block;
-  margin-top: 16px;
   text-align: center;
   font-size: 13px;
   color: var(--text-muted);

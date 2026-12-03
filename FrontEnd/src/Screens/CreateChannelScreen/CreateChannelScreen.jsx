@@ -7,8 +7,7 @@ import TextField from '../../Components/Form/TextField'
 import TextAreaField from '../../Components/Form/TextAreaField'
 import Button from '../../Components/Form/Button'
 import Alert from '../../Components/Alert/Alert'
-import Logo from '../../Components/Logo/Logo'
-import './CreateChannelScreen.css'
+import AuthLayout from '../../Components/AuthLayout/AuthLayout'
 
 const DESCRIPTION_MAX_LENGTH = 200
 
@@ -62,44 +61,36 @@ function CreateChannelScreen() {
   const errorMessage = getErrorMessage(error)
 
   return (
-    <main className="create-channel-screen">
-      <section className="create-channel-intro">
-        <h1 className="create-channel-intro__title">
-          Crea un canal
-        </h1>
-        <p className="create-channel-intro__subtitle">
-          Los canales organizan las conversaciones por temas. Elegi un nombre
-          claro para que tu equipo lo encuentre facil.
-        </p>
-      </section>
-      <section className="create-channel-card">
-        <Logo className="create-channel-card__logo" />
-        <form className="create-channel-card__form" onSubmit={handleSubmit}>
-          <TextField
-            label="Nombre del canal:"
-            name="name"
-            id="name"
-            type="text"
-            value={formState.name}
-            onChange={handleChangeInput}
-          />
-          <TextAreaField
-            label="Descripcion (opcional):"
-            name="description"
-            id="description"
-            value={formState.description}
-            onChange={handleChangeInput}
-            maxLength={DESCRIPTION_MAX_LENGTH}
-          />
-          <Button type="submit" loading={loading} disabled={!formState.name.trim()}>
-            Crear canal
-          </Button>
-        </form>
-        {errorMessage && !loading && (
-          <Alert type="error" message={errorMessage} />
-        )}
-      </section>
-    </main>
+    <AuthLayout
+      title="Creá un canal"
+      subtitle="Los canales organizan las conversaciones por temas. Elegí un nombre claro para que tu equipo lo encuentre fácil."
+    >
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <TextField
+          label="Nombre del canal"
+          name="name"
+          id="name"
+          type="text"
+          value={formState.name}
+          onChange={handleChangeInput}
+        />
+        <TextAreaField
+          label="Descripción (opcional)"
+          name="description"
+          id="description"
+          value={formState.description}
+          onChange={handleChangeInput}
+          maxLength={DESCRIPTION_MAX_LENGTH}
+        />
+        <Button type="submit" loading={loading} disabled={!formState.name.trim()}>
+          Crear canal
+        </Button>
+      </form>
+
+      {errorMessage && !loading && (
+        <Alert type="error" message={errorMessage} />
+      )}
+    </AuthLayout>
   )
 }
 

@@ -249,7 +249,8 @@ export async function deleteWorkspace(workspace_id) {
 /*
 Consulta a la API para cambiar el rol de un miembro del workspace.
 Roles permitidos por el backend: 'user' o 'admin' (nunca 'owner').
-Depende del endpoint PUT de miembros, que todavia no existe en el backend.
+Requiere ser owner o admin y respeta la jerarquia (un admin no puede
+modificar a otro admin ni al owner).
 */
 export async function updateWorkspaceMember(workspace_id, member_id, rol) {
   const auth_token = localStorage.getItem('auth_token')

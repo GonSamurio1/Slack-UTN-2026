@@ -2,9 +2,8 @@ import React, { useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import useRequest from '../../hooks/useRequest'
 import { verifyEmail } from '../../services/authService'
-import Logo from '../../Components/Logo/Logo'
 import Alert from '../../Components/Alert/Alert'
-import './VerifyEmailScreen.css'
+import AuthLayout from '../../Components/AuthLayout/AuthLayout'
 
 /*
 Pantalla a la que llega el usuario al hacer clic en el link del correo.
@@ -58,32 +57,27 @@ function VerifyEmailScreen() {
   )
 
   return (
-    <main className="verify-email-screen">
-      <section className="verify-email-card">
-        <Logo size={60} className="verify-email-card__logo" />
-        <h2 className="verify-email-card__title">Verificacion de cuenta</h2>
+    <AuthLayout title="Verificá tu cuenta">
+      {loading && (
+        <>
+          <p className="auth-text">
+            Estamos verificando tu cuenta, aguardá un momento...
+          </p>
+          <span className="auth-loader" />
+        </>
+      )}
 
-        {loading && (
-          <>
-            <p className="verify-email-card__text">
-              Estamos verificando tu cuenta, aguarda un momento...
-            </p>
-            <span className="verify-email-card__loader" />
-          </>
-        )}
+      {errorMessage && !loading && (
+        <Alert type="error" message={errorMessage} />
+      )}
 
-        {errorMessage && !loading && (
-          <Alert type="error" message={errorMessage} />
-        )}
-
-        {response && !loading && (
-          <Alert
-            type="success"
-            message="Cuenta verificada con exito. Te redireccionamos al login..."
-          />
-        )}
-      </section>
-    </main>
+      {response && !loading && (
+        <Alert
+          type="success"
+          message="Cuenta verificada con éxito. Te redireccionamos al inicio de sesión..."
+        />
+      )}
+    </AuthLayout>
   )
 }
 

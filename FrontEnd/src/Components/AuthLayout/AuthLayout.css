@@ -1,0 +1,214 @@
+/*
+  Layout compartido de las pantallas de acceso y formularios.
+  Referencia: pantalla de registro de Slack, fondo blanco, columna centrada
+  con logo, titulo grande y formulario simple.
+*/
+
+.auth-screen {
+  /*
+    Altura de las parabolas decorativas y aire extra antes del contenido.
+    El padding se calcula con estas variables, asi el logo y los textos
+    siempre quedan sobre el fondo blanco.
+  */
+  --curve-height: 96px;
+  --curve-gap: 56px;
+
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--curve-height) + var(--curve-gap)) 20px;
+  background-color: var(--background);
+
+  /*
+    Parabolas moradas arriba y abajo, con el mismo violeta de los botones.
+    Van como fondo (no como una capa encima): aunque algo se desborde,
+    el logo y los textos siempre quedan por delante.
+  */
+  background-image:
+    radial-gradient(ellipse 100% 100% at 50% 0%, var(--primary) 98%, transparent 100%),
+    radial-gradient(ellipse 100% 100% at 50% 100%, var(--primary) 98%, transparent 100%);
+  background-repeat: no-repeat;
+  background-position: top center, bottom center;
+  background-size: 100% var(--curve-height), 100% var(--curve-height);
+}
+
+.auth-screen__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  /* El titulo puede ser mas ancho que el formulario, como en la referencia */
+  max-width: 560px;
+}
+
+/* ===== Marca: isotipo + wordmark "slack" ===== */
+
+.auth-screen__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 30px;
+}
+
+.auth-screen__brand-mark {
+  display: block;
+  width: auto;
+  height: 34px;
+}
+
+.auth-screen__brand-name {
+  font-size: 31px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: #1D1C1D;
+}
+
+/* ===== Titulo y bajada ===== */
+
+.auth-screen__header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-screen__title {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 3.8vw, 40px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #1D1C1D;
+}
+
+.auth-screen__subtitle {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-wrap: balance;
+}
+
+.auth-screen__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* ===== Formularios ===== */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Boton un poco mas alto y redondeado, como en la referencia */
+.auth-screen .button {
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-size: 16px;
+}
+
+/* ===== Enlaces de pie (ya tenes cuenta?, olvidaste la contraseña?) ===== */
+
+.auth-hints {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.auth-hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.auth-link {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== Textos y loader de las pantallas de estado ===== */
+
+.auth-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.auth-loader {
+  align-self: center;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: auth-spin 0.7s linear infinite;
+}
+
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== Adaptacion a celulares y tablets chicas ===== */
+
+@media (max-width: 640px) {
+  .auth-screen {
+    --curve-height: 68px;
+    --curve-gap: 40px;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-screen {
+    /* Curvas mas bajas y padding justo arriba: nada queda sobre el morado */
+    --curve-height: 56px;
+    --curve-gap: 40px;
+    padding: calc(var(--curve-height) + var(--curve-gap)) 16px;
+  }
+
+  .auth-screen__brand {
+    margin-bottom: 22px;
+  }
+
+  .auth-screen__brand-mark {
+    height: 28px;
+  }
+
+  .auth-screen__brand-name {
+    font-size: 26px;
+  }
+
+  .auth-screen__header {
+    margin-bottom: 22px;
+  }
+
+  .auth-screen__title {
+    font-size: clamp(23px, 6.8vw, 27px);
+  }
+
+  .auth-screen__subtitle {
+    font-size: 15px;
+  }
+
+  .auth-form {
+    gap: 14px;
+  }
+}

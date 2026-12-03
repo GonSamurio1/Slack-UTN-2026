@@ -7,8 +7,7 @@ import TextField from '../../Components/Form/TextField'
 import TextAreaField from '../../Components/Form/TextAreaField'
 import Button from '../../Components/Form/Button'
 import Alert from '../../Components/Alert/Alert'
-import Logo from '../../Components/Logo/Logo'
-import '../CreateWorkspaceScreen/CreateWorkspaceScreen.css'
+import AuthLayout from '../../Components/AuthLayout/AuthLayout'
 import './EditWorkspaceScreen.css'
 
 const DESCRIPTION_MAX_LENGTH = 1000
@@ -67,11 +66,10 @@ function EditWorkspaceForm({ workspace_id, workspace }) {
   const errorMessage = getErrorMessage(error)
 
   return (
-    <section className="create-workspace-card">
-      <Logo className="create-workspace-card__logo" />
-      <form className="create-workspace-card__form" onSubmit={handleSubmit}>
+    <>
+      <form className="auth-form" onSubmit={handleSubmit}>
         <TextField
-          label="Nombre del espacio de trabajo:"
+          label="Nombre del espacio de trabajo"
           name="name"
           id="name"
           type="text"
@@ -79,7 +77,7 @@ function EditWorkspaceForm({ workspace_id, workspace }) {
           onChange={handleChangeInput}
         />
         <TextAreaField
-          label="Descripcion (opcional):"
+          label="Descripción (opcional)"
           name="description"
           id="description"
           value={formState.description}
@@ -98,7 +96,7 @@ function EditWorkspaceForm({ workspace_id, workspace }) {
       <Link className="edit-workspace-screen__back" to={'/workspace/' + workspace_id}>
         Volver al espacio de trabajo
       </Link>
-    </section>
+    </>
   )
 }
 
@@ -126,26 +124,19 @@ function EditWorkspaceScreen() {
   const workspace = response?.data?.workspace
 
   return (
-    <main className="create-workspace-screen">
-      <section className="create-workspace-intro">
-        <h1 className="create-workspace-intro__title">
-          Editar espacio de trabajo
-        </h1>
-        <p className="create-workspace-intro__subtitle">
-          Cambia el nombre o la descripcion del espacio. Los miembros y los
-          canales no se modifican.
-        </p>
-      </section>
-
+    <AuthLayout
+      title="Editá tu espacio de trabajo"
+      subtitle="Cambiá el nombre o la descripción del espacio. Los miembros y los canales no se modifican."
+    >
       {!error && !workspace && (
-        <section className="create-workspace-card edit-workspace-screen__state">
-          <span className="edit-workspace-screen__loader" />
-          <p>Cargando espacio de trabajo...</p>
-        </section>
+        <div className="edit-workspace-screen__state">
+          <span className="auth-loader" />
+          <p className="auth-text">Cargando espacio de trabajo...</p>
+        </div>
       )}
 
       {!loading && error && (
-        <section className="create-workspace-card edit-workspace-screen__state">
+        <div className="edit-workspace-screen__state">
           <Alert type="error" message={`Error : ${getErrorMessage(error)}`} />
           <div className="edit-workspace-screen__state-actions">
             <button
@@ -159,7 +150,7 @@ function EditWorkspaceScreen() {
               Volver al espacio de trabajo
             </Link>
           </div>
-        </section>
+        </div>
       )}
 
       {!loading && !error && workspace && (
@@ -169,7 +160,7 @@ function EditWorkspaceScreen() {
           workspace={workspace}
         />
       )}
-    </main>
+    </AuthLayout>
   )
 }
 

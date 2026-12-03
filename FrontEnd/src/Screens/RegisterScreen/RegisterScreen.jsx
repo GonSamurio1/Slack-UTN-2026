@@ -6,8 +6,7 @@ import { register } from '../../services/authService'
 import TextField from '../../Components/Form/TextField'
 import Button from '../../Components/Form/Button'
 import Alert from '../../Components/Alert/Alert'
-import Logo from '../../Components/Logo/Logo'
-import './RegisterScreen.css'
+import AuthLayout from '../../Components/AuthLayout/AuthLayout'
 
 function RegisterScreen() {
   const initial_state = { name: '', email: '', password: '' }
@@ -40,62 +39,57 @@ function RegisterScreen() {
   const errorMessage = getErrorMessage(error)
 
   return (
-    <main className="register-screen">
-      <section className="register-intro">
-        <h1 className="register-intro__title">Bienvenido a Slack.</h1>
-        <p className="register-intro__subtitle">
-          Primero introduce tu correo electronico
-        </p>
-      </section>
-      <section className="register-card">
-        <Logo className="register-card__logo" />
-        <h2 className="register-card__title">Registro de usuario</h2>
-        <form className="register-card__form" onSubmit={handleSubmit}>
-          <TextField
-            label="Nombre:"
-            name="name"
-            id="name"
-            type="text"
-            value={formState.name}
-            onChange={handleChangeInput}
-          />
-          <TextField
-            label="Email:"
-            name="email"
-            id="email"
-            type="email"
-            value={formState.email}
-            onChange={handleChangeInput}
-          />
-          <TextField
-            label="Password:"
-            name="password"
-            id="password"
-            type="password"
-            value={formState.password}
-            onChange={handleChangeInput}
-          />
-          <Button type="submit" loading={loading}>
-            Registrarse
-          </Button>
-        </form>
-        <p className="register-card__login-hint">
-          Ya tenes una cuenta?{' '}
-          <Link className="register-card__login-link" to="/login">
-            Inicia sesion
-          </Link>
-        </p>
-        {errorMessage && !loading && (
-          <Alert type="error" message={errorMessage} />
-        )}
-        {response && !loading && (
-          <Alert
-            type="success"
-            message="Registro exitoso, revisa tu correo electronico para verificar la cuenta"
-          />
-        )}
-      </section>
-    </main>
+    <AuthLayout
+      title="Creá tu cuenta de Slack"
+      subtitle="Te sugerimos que uses la dirección de correo electrónico que usás en el trabajo."
+    >
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <TextField
+          label="Nombre"
+          name="name"
+          id="name"
+          type="text"
+          value={formState.name}
+          onChange={handleChangeInput}
+        />
+        <TextField
+          label="Correo electrónico"
+          name="email"
+          id="email"
+          type="email"
+          value={formState.email}
+          onChange={handleChangeInput}
+        />
+        <TextField
+          label="Contraseña"
+          name="password"
+          id="password"
+          type="password"
+          value={formState.password}
+          onChange={handleChangeInput}
+        />
+        <Button type="submit" loading={loading}>
+          Registrarse
+        </Button>
+      </form>
+
+      <p className="auth-hint">
+        ¿Ya tenés una cuenta?{' '}
+        <Link className="auth-link" to="/login">
+          Iniciá sesión
+        </Link>
+      </p>
+
+      {errorMessage && !loading && (
+        <Alert type="error" message={errorMessage} />
+      )}
+      {response && !loading && (
+        <Alert
+          type="success"
+          message="Registro exitoso. Revisá tu correo electrónico para verificar la cuenta."
+        />
+      )}
+    </AuthLayout>
   )
 }
 

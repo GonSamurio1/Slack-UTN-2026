@@ -7,8 +7,7 @@ import TextField from '../../Components/Form/TextField'
 import TextAreaField from '../../Components/Form/TextAreaField'
 import Button from '../../Components/Form/Button'
 import Alert from '../../Components/Alert/Alert'
-import Logo from '../../Components/Logo/Logo'
-import './CreateWorkspaceScreen.css'
+import AuthLayout from '../../Components/AuthLayout/AuthLayout'
 
 const DESCRIPTION_MAX_LENGTH = 1000
 
@@ -58,44 +57,36 @@ function CreateWorkspaceScreen() {
   const errorMessage = getErrorMessage(error)
 
   return (
-    <main className="create-workspace-screen">
-      <section className="create-workspace-intro">
-        <h1 className="create-workspace-intro__title">
-          Asigna un nombre a tu espacio de trabajo de Slack
-        </h1>
-        <p className="create-workspace-intro__subtitle">
-          Elige algo que tu equipo reconozca facilmente, como el nombre de la
-          empresa o del equipo. Podes modificarlo cuando quieras.
-        </p>
-      </section>
-      <section className="create-workspace-card">
-        <Logo className="create-workspace-card__logo" />
-        <form className="create-workspace-card__form" onSubmit={handleSubmit}>
-          <TextField
-            label="Nombre del espacio de trabajo:"
-            name="name"
-            id="name"
-            type="text"
-            value={formState.name}
-            onChange={handleChangeInput}
-          />
-          <TextAreaField
-            label="Descripcion (opcional):"
-            name="description"
-            id="description"
-            value={formState.description}
-            onChange={handleChangeInput}
-            maxLength={DESCRIPTION_MAX_LENGTH}
-          />
-          <Button type="submit" loading={loading} disabled={!formState.name.trim()}>
-            Crear espacio de trabajo
-          </Button>
-        </form>
-        {errorMessage && !loading && (
-          <Alert type="error" message={errorMessage} />
-        )}
-      </section>
-    </main>
+    <AuthLayout
+      title="Creá tu espacio de trabajo"
+      subtitle="Elegí un nombre que tu equipo reconozca, como el de tu empresa o el del equipo. Podés cambiarlo cuando quieras."
+    >
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <TextField
+          label="Nombre del espacio de trabajo"
+          name="name"
+          id="name"
+          type="text"
+          value={formState.name}
+          onChange={handleChangeInput}
+        />
+        <TextAreaField
+          label="Descripción (opcional)"
+          name="description"
+          id="description"
+          value={formState.description}
+          onChange={handleChangeInput}
+          maxLength={DESCRIPTION_MAX_LENGTH}
+        />
+        <Button type="submit" loading={loading} disabled={!formState.name.trim()}>
+          Crear espacio de trabajo
+        </Button>
+      </form>
+
+      {errorMessage && !loading && (
+        <Alert type="error" message={errorMessage} />
+      )}
+    </AuthLayout>
   )
 }
 
