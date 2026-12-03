@@ -37,9 +37,9 @@ a MongoDB responde \`503\`.
 `.trim()
   },
 
-  // Servidor de producción tomado de la variable de entorno URL_BACKEND (si esta definida)
+  // Servidor de produccion tomado de la variable de entorno URL_BACKEND (si esta definida).
+  // Va primero para que Swagger lo seleccione por defecto en el deploy.
   servers: [
-    { url: 'http://localhost:3000', description: 'Desarrollo local' },
     ...(ENVIROMMENT.URL_BACKEND
       ? [{
           url: ENVIROMMENT.URL_BACKEND,
@@ -47,7 +47,8 @@ a MongoDB responde \`503\`.
             ? 'Backend local (URL_BACKEND de .env)'
             : 'Producción (Vercel)'
         }]
-      : [])
+      : []),
+    { url: 'http://localhost:3000', description: 'Desarrollo local' }
   ],
 
   tags: [

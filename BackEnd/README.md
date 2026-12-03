@@ -285,7 +285,7 @@ El proyecto se despliega como función serverless (`src/main.js` exporta `app`; 
 - URL de producción: https://slackutn2026.vercel.app/
 - Swagger en producción: https://slackutn2026.vercel.app/api/docs
 - **Swagger UI:** `swagger-ui-express` sirve `swagger-ui-bundle.js`, el preset y el CSS desde `node_modules/swagger-ui-dist`. Como el bundler de Vercel no copia esos estáticos, `vercel.json` los incluye con `includeFiles`; sin eso la página queda en blanco (`Unexpected token '<'`).
-- El selector **Servers** de la UI toma la URL pública de `URL_BACKEND`, así que conviene tenerla configurada también en Vercel.
+- El selector **Servers** de la UI usa `URL_BACKEND` (si está definida) como servidor por defecto; conviene tenerla configurada también en Vercel.
 - Variables de entorno a configurar en Vercel (las mismas de la tabla anterior):
   - `URL_BACKEND=https://slackutn2026.vercel.app`
   - `URL_FRONTEND=https://slack-utn-2026-sage.vercel.app`
